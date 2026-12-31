@@ -58,3 +58,79 @@ toggle.addEventListener("click", () => {
 });
 nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
 document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
+
+// Progressive enhancement: modest reveal and parallax, with a global motion toggle.
+(()=>{
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const root = document.documentElement;
+  const swing = document.querySelector(".hero-swing");
+  const visual = document.querySelector(".demo-visual");
+  const motionToggle = document.querySelector(".motion-toggle");
+  const demoShell = document.querySelector(".demo-shell");
+  if (!swing || !visual || !motionToggle || !demoShell) return;
+  let userPaused = false;
+  let frame = 0;
+  let revealObserver;
+  const targets = [...document.querySelectorAll(".demo-shell, #how .section-title, .way, .feature-heading, .feature, .mcp-note, .faq-section .section-title, .faq-list, .final-card")];
+  const reveal = element => {
+    element.classList.add("is-visible");
+    revealObserver?.unobserve(element);
+  };
+  const revealAll = () => targets.forEach(reveal);
+  const paused = () => userPaused || reduce.matches;
+  function updateParallax() {
+    frame = 0;
+    if (paused()) {
+      swing.style.removeProperty("--parallax-y");
+      visual.style.removeProperty("--parallax-y");
+      return;
+    }
+    const narrow = window.innerWidth <= 640;
+    // Move the complete ring + mascot together; never toward the greeting.
+    const travel = Math.max(0,Math.min(narrow ? 10 : 22,window.scrollY*.055));
+    swing.style.setProperty("--parallax-y",travel.toFixed(2)+"px");
+    const rect = demoShell.getBoundingClientRect();
+    const limit = narrow ? 5 : 9;
+    const depth = Math.max(-limit,Math.min(limit,(window.innerHeight*.52 - rect.top)*.028));
+    visual.style.setProperty("--parallax-y",depth.toFixed(2)+"px");
+  }
+  function schedule() { if (!frame) frame = requestAnimationFrame(updateParallax); }
+  function applyMotionPreference() {
+    const stopped = paused();
+    root.classList.toggle("motion-paused",stopped);
+    motionToggle.hidden = reduce.matches;
+    motionToggle.setAttribute("aria-pressed",String(userPaused));
+    const label = userPaused ? "Включить анимацию" : "Приостановить анимацию";
+    motionToggle.setAttribute("aria-label",label);
+    motionToggle.title=label;
+    if (stopped) revealAll();
+    schedule();
+  }
+  if (!reduce.matches && "IntersectionObserver" in window) {
+    revealObserver = new IntersectionObserver(entries=>{
+      for (const entry of entries) if (entry.isIntersecting) reveal(entry.target);
+    },{threshold:.06,rootMargin:"0px 0px -4% 0px"});
+    for (const target of targets) {
+      if (target.getBoundingClientRect().top > window.innerHeight*.9) {
+        target.classList.add("scroll-reveal");
+        revealObserver.observe(target);
+      }
+    }
+    document.addEventListener("focusin",event=>{
+      const target = event.target.closest(".scroll-reveal");
+      if (target) reveal(target);
+    });
+    const swingObserver = new IntersectionObserver(entries=>{
+      for (const entry of entries) swing.classList.toggle("is-offscreen",!entry.isIntersecting);
+    },{threshold:0});
+    swingObserver.observe(swing);
+  }
+  window.addEventListener("scroll",schedule,{passive:true});
+  window.addEventListener("resize",schedule,{passive:true});
+  reduce.addEventListener?.("change",applyMotionPreference);
+  motionToggle.addEventListener("click",()=>{
+    userPaused = !userPaused;
+    applyMotionPreference();
+  });
+  applyMotionPreference();
+})();

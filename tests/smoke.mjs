@@ -86,8 +86,12 @@ try {
   await cdp("Page.navigate",{url:"file://"+root+"index.html"});
   for(let n=0;n<50;n++){if(await evaluate("document.readyState === 'complete' && document.title.includes('ЦМСка')"))break;await sleep(100);}
   await evaluate("document.fonts.ready.then(()=>true)");
+  const swingAnim=await evaluate("document.querySelector('.hero-swing').getAnimations().length");
+  assert.ok(swingAnim>0,"Swing animation unavailable");
   for(const width of widths){
     await cdp("Emulation.setDeviceMetricsOverride",{width,height:798,deviceScaleFactor:1,mobile:false});
+    // Check the real extremum of the slow swing instead of relying on the current frame.
+    await evaluate("(()=>{const anim=document.querySelector('.hero-swing').getAnimations()[0];if(anim){anim.pause();anim.currentTime="+(width%40===0?2250:6750)+";}})()");
     const bounds=await evaluate("(()=>{const a=document.querySelector('.mascot').getBoundingClientRect();const b=document.querySelector('.hero-speech').getBoundingClientRect();const c=document.querySelector('.hero-copy').getBoundingClientRect();const d=document.querySelector('.hero-art').getBoundingClientRect();return {imageTop:a.top,imageBottom:a.bottom,speechBottom:b.bottom,contentRight:c.right,contentBottom:c.bottom,artLeft:d.left,artTop:d.top,artRight:d.right,width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth}})()");
     assert.ok(bounds.imageTop >= bounds.speechBottom+3,"Greeting overlaps mascot at "+width+" px: "+JSON.stringify(bounds));
     assert.ok(bounds.contentRight <= bounds.artLeft+1 || bounds.contentBottom <= bounds.artTop+1,"Hero copy overlaps art at "+width+" px");
@@ -100,6 +104,24 @@ try {
     }
   }
   console.log("Hero sweep passed: "+widths.length+" widths (320–1920 CSS px).");
+  await cdp("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+  await cdp("Page.navigate",{url:"file://"+root+"index.html"});
+  for(let n=0;n<50;n++){if(await evaluate("document.readyState === 'complete' && !!document.querySelector('.motion-toggle')"))break;await sleep(100);}
+  await evaluate("document.fonts.ready.then(()=>true)");
+  await evaluate("document.documentElement.style.scrollBehavior='auto';window.scrollTo({top:210,behavior:'instant'})");
+  await sleep(200);
+  assert.ok(await evaluate("parseFloat(document.querySelector('.hero-swing').style.getPropertyValue('--parallax-y'))>0"),"Parallax did not respond to scrolling");
+  await evaluate("document.querySelector('.feature-model').scrollIntoView({block:'center',behavior:'instant'})");
+  await sleep(300);
+  assert.ok(await evaluate("document.querySelector('.feature-model').classList.contains('is-visible') || !document.querySelector('.feature-model').classList.contains('scroll-reveal')"),"Scroll-reveal did not trigger");
+  await evaluate("document.querySelector('.motion-toggle').click()");
+  await sleep(70);
+  assert.ok(await evaluate("document.documentElement.classList.contains('motion-paused') && document.querySelector('.motion-toggle').getAttribute('aria-pressed')==='true'"),"Motion pause control failed");
+  await evaluate("document.querySelector('.motion-toggle').click()");
+  await cdp("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
+  await sleep(180);
+  assert.ok(await evaluate("getComputedStyle(document.querySelector('.hero-swing')).animationName==='none' && document.querySelector('.motion-toggle').hidden"),"Reduced motion is not respected");
+  console.log("Motion checks passed: scroll reveal, parallax, pause and reduced-motion.");
   console.log("CMSka smoke tests passed.");
 } finally {
   socket?.close();

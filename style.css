@@ -786,3 +786,81 @@ h1,h2,h3{text-wrap:balance}
 .hero-lead,.section-title p,.demo-copy>p,.way p,.feature p,.agent-flow p,.mcp-copy p,.mcp-clients p,.faq-list details p,.final-card p{text-wrap:pretty;hyphens:manual}
 @media(max-width:880px){.hero h1{font-size:clamp(35px,4.6vw,45px)}}
 @media(max-width:640px){.hero h1{font-size:clamp(33px,7.85vw,43px);line-height:1.17}}
+
+/* A calm coordinated swing, with the cushion permanently attached to its hoop. */
+.hero-art{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto}
+.hero-speech{grid-column:1;grid-row:1}
+.hero-swing{
+  grid-column:1/-1;
+  grid-row:2;
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  justify-items:center;
+  align-items:center;
+  min-width:0;
+  width:100%;
+  transform-origin:50% 7%;
+  animation:hero-sway 9s ease-in-out infinite;
+  translate:0 var(--parallax-y,0px);
+}
+.hero-swing .hero-halo{top:-6px;bottom:clamp(55px,6.8vw,90px)}
+@keyframes hero-sway{
+  0%,50%,100%{transform:rotate(0deg)}
+  25%{transform:rotate(-1.35deg)}
+  75%{transform:rotate(1.35deg)}
+}
+.motion-toggle{
+  grid-column:2;
+  grid-row:1;
+  align-self:center;
+  justify-self:end;
+  display:grid;
+  place-items:center;
+  width:35px;
+  height:35px;
+  padding:0;
+  margin-right:4px;
+  border-radius:50%;
+  border:1px solid #ded8c1;
+  background:#fffdf2ab;
+  color:#8063a6;
+  box-shadow:var(--relief-element);
+  cursor:pointer;
+  transition:background .2s ease;
+}
+.motion-toggle:hover{background:#fff8d7}
+.motion-toggle svg{width:17px;height:17px}
+.motion-toggle[hidden],.motion-toggle .motion-play,.motion-toggle[aria-pressed=true] .motion-pause{display:none}
+.motion-toggle[aria-pressed=true] .motion-play{display:block}
+.hero-swing.is-offscreen{animation-play-state:paused}
+.demo-visual{translate:0 var(--parallax-y,0px)}
+/* No content is hidden without JavaScript; only gentle emphasis for entering elements. */
+.scroll-reveal{
+  opacity:.65;
+  transform:translateY(12px);
+  transition:opacity .62s ease,transform .7s cubic-bezier(.2,.7,.25,1);
+}
+.scroll-reveal.is-visible,.scroll-reveal:focus-within{opacity:1;transform:none}
+.motion-paused .hero-swing{animation-play-state:paused;translate:none}
+.motion-paused .demo-visual{translate:none}
+.motion-paused .scroll-reveal{opacity:1;transform:none;transition:none}
+@media(max-width:880px){.hero-swing .hero-halo{top:-7px;bottom:clamp(46px,7.2vw,68px)}}
+@media(max-width:640px){
+  .hero-swing{animation-name:hero-sway-mobile}
+  .hero-swing .hero-halo{top:-5px;bottom:clamp(47px,15vw,74px)}
+  .motion-toggle{width:34px;height:34px}
+}
+@keyframes hero-sway-mobile{
+  0%,50%,100%{transform:rotate(0deg)}
+  25%{transform:rotate(-.9deg)}
+  75%{transform:rotate(.9deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-swing,.demo-visual{animation:none!important;transform:none!important;translate:none!important}
+  .scroll-reveal{opacity:1;transform:none;transition:none!important}
+  .motion-toggle{display:none!important}
+}
+/* Reserve the full sweep arc so the moving artwork never meets the greeting. */
+.hero-art{gap:22px}
+@media(max-width:880px){.hero-art{gap:20px}}
