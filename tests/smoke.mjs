@@ -68,16 +68,21 @@ try {
     if(width<=780) {
       const bounds=await evaluate("(()=>{const c=document.querySelector('.final-card .button').getBoundingClientRect();const a=document.querySelector('.final-art').getBoundingClientRect();return {buttonBottom:c.bottom,artTop:a.top}})()");
       assert.ok(bounds.artTop >= bounds.buttonBottom+16,"Mascot and the CTA must not overlap");
-      const greetingBounds=await evaluate("(()=>{const b=document.querySelector('.final-bubble').getBoundingClientRect();const a=document.querySelector('.final-art img').getBoundingClientRect();return{bubbleBottom:b.bottom,imageTop:a.top}})()");
-      assert.ok(greetingBounds.imageTop>=greetingBounds.bubbleBottom+3,"Final greeting must never cover the pointing mascot");
+      const greetingBounds=await evaluate("(()=>{const b=document.querySelector('.final-bubble').getBoundingClientRect();const a=document.querySelector('.final-art img').getBoundingClientRect();return{bubbleBottom:b.bottom,imageTop:a.top,bubbleRight:b.right,imageLeft:a.left,imageRight:a.right,artRight:document.querySelector('.final-art').getBoundingClientRect().right}})()");
+      if(width<=768){
+        assert.ok(greetingBounds.imageLeft>=greetingBounds.bubbleRight+3,"Final greeting must stay left of the pointing mascot");
+        assert.ok(Math.abs(greetingBounds.imageRight-greetingBounds.artRight)<=1,"Mobile mascot must align right");
+      }else{
+        assert.ok(greetingBounds.imageTop>=greetingBounds.bubbleBottom+3,"Final greeting must never cover the pointing mascot");
+      }
     }
-    if(process.env.SCREENSHOTS && [1440,929,490,390].includes(width)){
+    if(process.env.SCREENSHOTS && [1440,929,768,490,390,320].includes(width)){
       const {data}=await cdp("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});
       await writeFile(join(tmpdir(),"cmska-"+width+".png"),Buffer.from(data,"base64"));
-      if(width===929 || width===490){
+      if(width!==1440){
         const rect=await evaluate("(()=>{const r=document.querySelector('.final-card').getBoundingClientRect();return {x:r.left,y:r.top+scrollY,width:r.width,height:r.height,scale:1}})()");
         const {data:cta}=await cdp("Page.captureScreenshot",{format:"png",captureBeyondViewport:true,clip:rect});
-        await writeFile(join(tmpdir(),width===929?"cmska-final-929.png":"cmska-final-mobile.png"),Buffer.from(cta,"base64"));
+        await writeFile(join(tmpdir(),"cmska-final-"+width+".png"),Buffer.from(cta,"base64"));
       }
       if(width===1440){
         const {data:full}=await cdp("Page.captureScreenshot",{format:"png",captureBeyondViewport:true,clip:{x:0,y:0,width,height:info.height,scale:0.65}});
@@ -104,7 +109,11 @@ try {
     assert.ok(bounds.contentRight <= bounds.artLeft+1 || bounds.contentBottom <= bounds.artTop+1,"Hero copy overlaps art at "+width+" px");
     assert.ok(bounds.artRight <= bounds.width+1,"Art outside viewport at "+width+" px");
     assert.equal(bounds.width,bounds.scrollWidth,"Horizontal overflow at "+width+" px");
-    const endBounds=await evaluate("(()=>{const a=document.querySelector('.final-art img').getBoundingClientRect();const b=document.querySelector('.final-bubble').getBoundingClientRect();const c=document.querySelector('.final-card>div:first-child').getBoundingClientRect();const d=document.querySelector('.final-art').getBoundingClientRect();return {imageLeft:a.left,imageRight:a.right,imageTop:a.top,imageBottom:a.bottom,bubbleLeft:b.left,bubbleRight:b.right,bubbleTop:b.top,bubbleBottom:b.bottom,copyRight:c.right,copyBottom:c.bottom,artLeft:d.left,artTop:d.top}})()");
+    const endBounds=await evaluate("(()=>{const a=document.querySelector('.final-art img').getBoundingClientRect();const b=document.querySelector('.final-bubble').getBoundingClientRect();const c=document.querySelector('.final-card>div:first-child').getBoundingClientRect();const d=document.querySelector('.final-art').getBoundingClientRect();return {imageLeft:a.left,imageRight:a.right,imageTop:a.top,imageBottom:a.bottom,bubbleLeft:b.left,bubbleRight:b.right,bubbleTop:b.top,bubbleBottom:b.bottom,copyRight:c.right,copyBottom:c.bottom,artLeft:d.left,artTop:d.top,artRight:d.right}})()");
+    if(width<=768){
+      assert.ok(endBounds.imageLeft>=endBounds.bubbleRight+3,"Mobile reply must remain to the left at "+width+" px");
+      assert.ok(Math.abs(endBounds.imageRight-endBounds.artRight)<=1,"Mobile mascot must align right at "+width+" px");
+    }
     assert.ok(endBounds.imageTop>=endBounds.bubbleBottom+3 || endBounds.imageLeft>=endBounds.bubbleRight+3 || endBounds.imageRight<=endBounds.bubbleLeft-3 || endBounds.imageBottom<=endBounds.bubbleTop-3,"Final speech overlaps the mascot at "+width+" px: "+JSON.stringify(endBounds));
     assert.ok(endBounds.copyRight<=endBounds.artLeft+1 || endBounds.copyBottom<=endBounds.artTop+1,"Final copy overlaps the artwork at "+width+" px");
     if(width===972 && process.env.SCREENSHOTS){

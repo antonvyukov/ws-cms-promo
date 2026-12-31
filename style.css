@@ -938,7 +938,7 @@ h1,h2,h3{text-wrap:balance}
 
 /* Keep the final speech and figure in independent grid cells at every width.
    At generous desktop widths the speech sits beside the pointing hand;
-   on tablets and phones it occupies a separate row above the portrait. */
+   on tablets it occupies a separate row above the portrait. Phones use a right-aligned figure. */
 .final-card{
   display:grid;
   grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
@@ -982,3 +982,31 @@ h1,h2,h3{text-wrap:balance}
   .final-art img{width:100%;height:clamp(270px,74vw,410px);max-height:none}
 }
 @media(max-width:355px){.final-card{padding:25px 18px 18px;gap:22px}}
+
+/* Phones and small tablets: the mascot points toward the reply on her left. */
+@media(max-width:768px){
+  .final-art{
+    grid-template-columns:minmax(0,1fr) minmax(0,min(54%,280px));
+    grid-template-rows:auto;
+    align-items:start;
+    gap:clamp(8px,1.7vw,16px);
+  }
+  .final-art img{
+    width:100%;
+    height:auto;
+    max-height:none;
+    justify-self:end;
+    object-position:right center;
+  }
+  .final-art .final-bubble{
+    justify-self:end;
+    align-self:start;
+    margin:clamp(27px,calc(11vw - 8px),88px) 0 0;
+    max-width:100%;
+    white-space:normal;
+    text-align:center;
+    font-size:clamp(11px,1.9vw,14px);
+    line-height:1.35;
+    padding:clamp(7px,1.2vw,10px) clamp(8px,1.4vw,14px);
+  }
+}
