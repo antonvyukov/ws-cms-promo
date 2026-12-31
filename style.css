@@ -725,3 +725,46 @@ body{
 .feature-icon,.structure-symbol,.demo-avatar,.assistant-icon{
   box-shadow:inset 0 1px 2px #ffffffb5,inset 0 -2px 5px #795c9315,0 3px 7px -5px #6f568b55;
 }
+
+/* A rounded suspended hoop: light on the top edge, soft depth at the inner rim.
+   Decorative ropes remain behind the original character illustration. */
+.hero-halo{
+  border-radius:50%;
+  border:1px solid #fff7d6;
+  background:conic-gradient(from 315deg,
+    #fff4c8 0deg,#ffecae 53deg,#e4e6b1 112deg,
+    #c1d9a3 176deg,#b7cf96 221deg,#d6e6b0 275deg,#fff4c8 360deg);
+  box-shadow:
+    inset 0 6px 13px #fffdf0eb,
+    inset -5px -6px 15px #81995e36,
+    inset 3px 0 8px #fff9d5ce,
+    0 13px 21px -15px #627c4b6b,
+    0 28px 50px -37px #768b555e;
+}
+.hero-halo::before{
+  content:"";
+  position:absolute;
+  inset:6.4%;
+  border-radius:50%;
+  background:
+    radial-gradient(ellipse at 73% 24%,#fff5c799,transparent 63%),
+    radial-gradient(ellipse at 22% 76%,#d6ebbea0,transparent 68%),
+    #fdfbef;
+  border:1px solid #fffbe3bd;
+  box-shadow:inset 0 7px 15px #91a46921,inset 0 -3px 8px #ffffffb5,0 2px 4px #a6b78233;
+}
+.hero-halo::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M27 9.5 L17.5 74 M73 9.5 L74 65' stroke='%23b29859' stroke-opacity='.65' stroke-width='.48'/%3E%3Cpath d='M27.45 9.5 L17.95 74 M73.45 9.5 L74.45 65' stroke='%23fff9da' stroke-opacity='.85' stroke-width='.32'/%3E%3C/g%3E%3Cg fill='%23c2a970' stroke='%23fff5d1' stroke-width='.42'%3E%3Ccircle cx='27' cy='9.5' r='1.18'/%3E%3Ccircle cx='73' cy='9.5' r='1.18'/%3E%3C/g%3E%3C/svg%3E");
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+  pointer-events:none;
+}
+@media(max-width:640px){
+  .hero-halo::before{inset:6.8%}
+  .hero-halo{box-shadow:inset 0 4px 9px #fffdf0e8,inset -3px -4px 12px #81995e30,0 12px 23px -15px #627c4b65}
+}
