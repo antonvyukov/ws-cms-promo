@@ -1020,3 +1020,23 @@ h1,h2,h3{text-wrap:balance}
   .section,.final-section{padding-top:clamp(104px,15vw,124px)}
   .demo-section{padding-top:clamp(64px,10vw,80px)}
 }
+
+/* Wide desktop: place the larger reply exactly at the pointing gesture. */
+@media(min-width:1101px){
+  .final-art{
+    grid-template-columns:minmax(0,1fr) minmax(0,min(57%,260px));
+    gap:12px;
+  }
+  .final-art img{justify-self:end}
+  .final-art .final-bubble{
+    top:24%;
+    margin:0;
+    max-width:100%;
+    transform:translateY(-50%) rotate(-3deg);
+    font-size:clamp(17px,1.5vw,21px);
+    line-height:1.35;
+    white-space:normal;
+    text-align:center;
+    padding:11px 15px;
+  }
+}

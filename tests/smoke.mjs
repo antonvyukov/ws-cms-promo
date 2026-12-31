@@ -121,6 +121,13 @@ try {
       assert.ok(endBounds.imageLeft>=endBounds.bubbleRight+3,"Mobile reply must remain to the left at "+width+" px");
       assert.ok(Math.abs(endBounds.imageRight-endBounds.artRight)<=1,"Mobile mascot must align right at "+width+" px");
     }
+    if(width>1100){
+      const fingerY=endBounds.imageTop+.24*(endBounds.imageBottom-endBounds.imageTop);
+      const bubbleY=(endBounds.bubbleTop+endBounds.bubbleBottom)/2;
+      assert.ok(Math.abs(fingerY-bubbleY)<=8,"Desktop reply must align with pointing hand at "+width+" px: "+JSON.stringify(endBounds));
+      assert.ok(endBounds.bubbleRight+3<=endBounds.imageLeft,"Desktop reply must remain left of the pointing character");
+      assert.ok(await evaluate("parseFloat(getComputedStyle(document.querySelector('.final-bubble')).fontSize)>=17"),"Desktop reply should be larger");
+    }
     assert.ok(endBounds.imageTop>=endBounds.bubbleBottom+3 || endBounds.imageLeft>=endBounds.bubbleRight+3 || endBounds.imageRight<=endBounds.bubbleLeft-3 || endBounds.imageBottom<=endBounds.bubbleTop-3,"Final speech overlaps the mascot at "+width+" px: "+JSON.stringify(endBounds));
     assert.ok(endBounds.copyRight<=endBounds.artLeft+1 || endBounds.copyBottom<=endBounds.artTop+1,"Final copy overlaps the artwork at "+width+" px");
     if(width===972 && process.env.SCREENSHOTS){
