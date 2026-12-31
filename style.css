@@ -986,7 +986,7 @@ h1,h2,h3{text-wrap:balance}
 /* Phones and small tablets: the mascot points toward the reply on her left. */
 @media(max-width:768px){
   .final-art{
-    grid-template-columns:minmax(0,1fr) minmax(0,min(54%,280px));
+    grid-template-columns:minmax(0,1fr) minmax(0,min(58%,calc(56vw - 48px)));
     grid-template-rows:auto;
     align-items:start;
     gap:clamp(8px,1.7vw,16px);
@@ -1001,12 +1001,12 @@ h1,h2,h3{text-wrap:balance}
   .final-art .final-bubble{
     justify-self:end;
     align-self:start;
-    margin:clamp(27px,calc(11vw - 8px),88px) 0 0;
+    margin:clamp(25px,calc(19vw - 37px),110px) 0 0;
     max-width:100%;
     white-space:normal;
     text-align:center;
-    font-size:clamp(11px,1.9vw,14px);
+    font-size:clamp(11px,calc(2.45vw + 3.15px),22px);
     line-height:1.35;
-    padding:clamp(7px,1.2vw,10px) clamp(8px,1.4vw,14px);
+    padding:clamp(7px,1.5vw,12px) clamp(8px,1.8vw,16px);
   }
 }
