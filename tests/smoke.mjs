@@ -109,6 +109,13 @@ try {
     assert.ok(bounds.contentRight <= bounds.artLeft+1 || bounds.contentBottom <= bounds.artTop+1,"Hero copy overlaps art at "+width+" px");
     assert.ok(bounds.artRight <= bounds.width+1,"Art outside viewport at "+width+" px");
     assert.equal(bounds.width,bounds.scrollWidth,"Horizontal overflow at "+width+" px");
+    const layout=await evaluate("(()=>({headings:[...document.querySelectorAll('.section h2,.final-card h2')].map(el=>parseFloat(getComputedStyle(el).fontSize)),sections:[...document.querySelectorAll('.section:not(.demo-section),.final-section')].map(el=>parseFloat(getComputedStyle(el).paddingTop)),demo:parseFloat(getComputedStyle(document.querySelector('.demo-section')).paddingTop)}))()");
+    if(width<=768){
+      assert.ok(layout.sections.every(n=>n>=104) && layout.demo>=64,"Mobile sections need more vertical breathing room at "+width+" px");
+    }else{
+      assert.ok(layout.headings.every(n=>n<=44),"Desktop section titles should remain compact at "+width+" px");
+    }
+
     const endBounds=await evaluate("(()=>{const a=document.querySelector('.final-art img').getBoundingClientRect();const b=document.querySelector('.final-bubble').getBoundingClientRect();const c=document.querySelector('.final-card>div:first-child').getBoundingClientRect();const d=document.querySelector('.final-art').getBoundingClientRect();return {imageLeft:a.left,imageRight:a.right,imageTop:a.top,imageBottom:a.bottom,bubbleLeft:b.left,bubbleRight:b.right,bubbleTop:b.top,bubbleBottom:b.bottom,copyRight:c.right,copyBottom:c.bottom,artLeft:d.left,artTop:d.top,artRight:d.right}})()");
     if(width<=768){
       assert.ok(endBounds.imageLeft>=endBounds.bubbleRight+3,"Mobile reply must remain to the left at "+width+" px");

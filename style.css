@@ -1010,3 +1010,13 @@ h1,h2,h3{text-wrap:balance}
     padding:clamp(7px,1.5vw,12px) clamp(8px,1.8vw,16px);
   }
 }
+
+/* A calmer desktop type hierarchy and more breathing room on mobile. */
+@media(min-width:769px){
+  .section h2,.final-card h2{font-size:clamp(36px,3.3vw,44px)}
+  .section .demo-copy h2{font-size:clamp(32px,2.9vw,40px)}
+}
+@media(max-width:768px){
+  .section,.final-section{padding-top:clamp(104px,15vw,124px)}
+  .demo-section{padding-top:clamp(64px,10vw,80px)}
+}
