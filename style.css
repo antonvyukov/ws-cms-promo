@@ -678,3 +678,50 @@ body{
   .mascot{width:min(100%,440px);height:auto}
   .hero-halo{inset:63px 2% 16px}
 }
+
+/* Soft raised surfaces: rounded highlights and diffuse, graduated depth. */
+:root{
+  --relief-panel:
+    inset 0 2px 3px #ffffffdf,
+    inset 1px 0 5px #ffffff99,
+    inset 0 -5px 14px #8664ad12,
+    inset -1px -1px 4px #9780b614,
+    0 5px 12px -8px #69604d40,
+    0 17px 38px -25px #68536d50;
+  --relief-element:
+    inset 0 2px 2px #ffffffeb,
+    inset 1px 0 3px #ffffff9e,
+    inset 0 -3px 6px #927b8e13,
+    0 4px 9px -5px #665b4a42,
+    0 8px 22px -16px #76608c55;
+  --relief-warm:
+    inset 0 2px 2px #fff9e6e6,
+    inset 1px 0 3px #fff9e6b0,
+    inset 0 -3px 7px #98691718,
+    0 4px 9px -5px #94704355,
+    0 12px 21px -15px #9c784254;
+}
+.demo-shell,.ways,.feature-model,.final-card{
+  box-shadow:var(--relief-panel);
+  border-color:#e5d8ee;
+}
+.demo-chat,.admin-mock{
+  box-shadow:var(--relief-panel);
+  border-color:#e4d9ec;
+}
+.hero-speech,.final-bubble,.button-quiet,.prompt-option.selected,.demo-status{
+  box-shadow:var(--relief-element);
+}
+.hero-speech,.final-bubble,.prompt-option.selected,.demo-status{
+  box-shadow:var(--relief-warm);
+}
+.button-primary{box-shadow:var(--relief-warm),0 9px 20px -15px #a17a3d7d}
+.button-primary:hover{box-shadow:var(--relief-warm),0 13px 23px -15px #a17a3d88}
+.menu-toggle{
+  box-shadow:var(--relief-element);
+  background:linear-gradient(150deg,#fff,#fcf8fe);
+}
+.mock-table{box-shadow:inset 0 1px 2px #ffffff,0 3px 9px -8px #68507877}
+.feature-icon,.structure-symbol,.demo-avatar,.assistant-icon{
+  box-shadow:inset 0 1px 2px #ffffffb5,inset 0 -2px 5px #795c9315,0 3px 7px -5px #6f568b55;
+}
