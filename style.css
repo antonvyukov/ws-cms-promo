@@ -911,3 +911,27 @@ h1,h2,h3{text-wrap:balance}
 @media(prefers-reduced-motion:reduce){
  .hero-copy>*,.hero-speech{animation:none!important;opacity:1;translate:none!important}
 }
+
+/* Keep the final greeting above the full pointing gesture on narrow screens. */
+@media(max-width:780px){
+  .final-art{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto;
+    justify-items:center;
+    align-items:start;
+    height:auto;
+    gap:12px;
+  }
+  .final-art .final-bubble{
+    position:relative;
+    top:auto;
+    left:auto;
+    right:auto;
+    bottom:auto;
+    justify-self:start;
+    margin-left:5%;
+    transform:rotate(-3deg);
+  }
+  .final-art img{width:100%;height:clamp(270px,74vw,410px);object-fit:contain;object-position:center}
+}

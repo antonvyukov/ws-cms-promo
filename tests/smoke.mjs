@@ -68,6 +68,8 @@ try {
     if(width<=780) {
       const bounds=await evaluate("(()=>{const c=document.querySelector('.final-card .button').getBoundingClientRect();const a=document.querySelector('.final-art').getBoundingClientRect();return {buttonBottom:c.bottom,artTop:a.top}})()");
       assert.ok(bounds.artTop >= bounds.buttonBottom+16,"Mascot and the CTA must not overlap");
+      const greetingBounds=await evaluate("(()=>{const b=document.querySelector('.final-bubble').getBoundingClientRect();const a=document.querySelector('.final-art img').getBoundingClientRect();return{bubbleBottom:b.bottom,imageTop:a.top}})()");
+      assert.ok(greetingBounds.imageTop>=greetingBounds.bubbleBottom+3,"Final greeting must never cover the pointing mascot");
     }
     if(process.env.SCREENSHOTS && [1440,490,390].includes(width)){
       const {data}=await cdp("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});
@@ -139,8 +141,13 @@ try {
   assert.ok(await evaluate("document.documentElement.classList.contains('motion-paused') && document.querySelector('.motion-toggle').getAttribute('aria-pressed')==='true'"),"Motion pause control failed");
   await evaluate("document.querySelector('.motion-toggle').click()");
   await cdp("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
-  await sleep(180);
-  assert.ok(await evaluate("getComputedStyle(document.querySelector('.hero-swing')).animationName==='none' && document.querySelector('.motion-toggle').hidden"),"Reduced motion is not respected");
+  let reducedState;
+  for(let n=0;n<15;n++){
+    reducedState=await evaluate("({matches:matchMedia('(prefers-reduced-motion: reduce)').matches, animation:getComputedStyle(document.querySelector('.hero-swing')).animationName,toggle:getComputedStyle(document.querySelector('.motion-toggle')).display})");
+    if(reducedState.matches && reducedState.animation==='none' && reducedState.toggle==='none')break;
+    await sleep(100);
+  }
+  assert.ok(reducedState.matches && reducedState.animation==='none' && reducedState.toggle==='none',"Reduced motion is not respected: "+JSON.stringify(reducedState));
   console.log("Motion checks passed: scroll reveal, parallax, pause and reduced-motion.");
   console.log("CMSka smoke tests passed.");
 } finally {
