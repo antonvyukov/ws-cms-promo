@@ -1,6 +1,6 @@
 @font-face{font-family:Comfortaa;src:url("assets/comfortaa.ttf") format("truetype");font-weight:300 700;font-display:swap}
 @font-face{font-family:Onest;src:url("assets/onest.ttf") format("truetype");font-weight:100 900;font-display:swap}
-:root{--bg:#f8f5fc;--ink:#302340;--muted:#756984;--purple:#7952c7;--deep:#623ba9;--lavender:#eadffb;--line:#e8dff2;--white:#fff;--r:32px;--shadow:0 22px 45px -30px #51348b4d}
+:root{--bg:#fffdf4;--ink:#302340;--muted:#756984;--purple:#7952c7;--deep:#623ba9;--lavender:#eadffb;--line:#e8dff2;--white:#fff;--r:32px;--shadow:0 22px 45px -30px #51348b4d}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Onest,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -568,35 +568,37 @@ body{font-size:17px;line-height:1.65}
 .hero-lead,.section-title p,.demo-copy>p,.way p,.feature p,.mcp-copy p,.mcp-clients p,.faq-list details p,.final-card p{font-weight:300}
 .hero-note,.demo-copy .demo-disclaimer,.way .mock-label,.agent-flow p,.structure-list small,.demo-chat-head small,.footer p,.hero-speech span:last-child{font-weight:350}
 
-/* Airy background washes: overlapping colour fields, not discrete bands. */
+/* Sunny and botanical washes: brighter yellow-green, no violet in the page backdrop. */
 body{
   background:
-    radial-gradient(ellipse 58% 15% at 12% 4%, #f6df8f53 0%, #f6df8f1d 48%, #f6df8f00 100%),
-    radial-gradient(ellipse 55% 13% at 90% 9%, #c4a8ef4a 0%, #c4a8ef17 52%, #c4a8ef00 100%),
-    radial-gradient(ellipse 64% 16% at 11% 26%, #c3ddbc46 0%, #c3ddbc17 52%, #c3ddbc00 100%),
-    radial-gradient(ellipse 48% 13% at 91% 34%, #f6dc9b43 0%, #f6dc9b14 57%, #f6dc9b00 100%),
-    radial-gradient(ellipse 66% 15% at 25% 48%, #cbb5ee4e 0%, #cbb5ee18 51%, #cbb5ee00 100%),
-    radial-gradient(ellipse 55% 16% at 100% 59%, #c2dfbc46 0%, #c2dfbc17 55%, #c2dfbc00 100%),
-    radial-gradient(ellipse 63% 15% at 8% 72%, #f8df9b4a 0%, #f8df9b18 49%, #f8df9b00 100%),
-    radial-gradient(ellipse 57% 16% at 97% 85%, #c8b0ec45 0%, #c8b0ec12 53%, #c8b0ec00 100%),
-    radial-gradient(ellipse 50% 10% at 25% 100%, #bcdcb64e 0%, #bcdcb61b 52%, #bcdcb600 100%),
-    #f8f5fc;
+    radial-gradient(ellipse 64% 16% at 11% 3%, #ffdc7295 0%, #ffe7a638 48%, #ffe7a600 100%),
+    radial-gradient(ellipse 58% 15% at 95% 11%, #b5dc8b80 0%, #cce7b226 52%, #cce7b200 100%),
+    radial-gradient(ellipse 70% 16% at 8% 27%, #b5dc8d83 0%, #cce7b42d 52%, #cce7b400 100%),
+    radial-gradient(ellipse 61% 15% at 96% 34%, #ffd66b92 0%, #ffecae30 57%, #ffecae00 100%),
+    radial-gradient(ellipse 66% 16% at 20% 49%, #ffe38b83 0%, #ffefbc2e 51%, #ffefbc00 100%),
+    radial-gradient(ellipse 64% 17% at 100% 61%, #b2d88c91 0%, #cee8b42d 55%, #cee8b400 100%),
+    radial-gradient(ellipse 66% 16% at 6% 73%, #ffda7495 0%, #ffedb82e 49%, #ffedb800 100%),
+    radial-gradient(ellipse 66% 17% at 96% 87%, #b8dc9580 0%, #d8efbf29 53%, #d8efbf00 100%),
+    radial-gradient(ellipse 55% 12% at 21% 100%, #ffe38c80 0%, #fff0bb2a 52%, #fff0bb00 100%),
+    #fffdf4;
 }
 @media(max-width:640px){
   body{
     background:
-      radial-gradient(ellipse 94% 13% at -6% 3%, #f6df8f4a 0%, #f6df8f14 50%, #f6df8f00 100%),
-      radial-gradient(ellipse 88% 14% at 105% 12%, #c4a8ef45 0%, #c4a8ef13 54%, #c4a8ef00 100%),
-      radial-gradient(ellipse 100% 15% at 0% 29%, #c3ddbc3f 0%, #c3ddbc14 52%, #c3ddbc00 100%),
-      radial-gradient(ellipse 92% 13% at 103% 39%, #f6dc9b3b 0%, #f6dc9b12 58%, #f6dc9b00 100%),
-      radial-gradient(ellipse 110% 15% at -7% 51%, #cbb5ee47 0%, #cbb5ee14 52%, #cbb5ee00 100%),
-      radial-gradient(ellipse 100% 16% at 105% 64%, #c2dfbc3f 0%, #c2dfbc12 53%, #c2dfbc00 100%),
-      radial-gradient(ellipse 92% 14% at 0% 77%, #f8df9b43 0%, #f8df9b14 53%, #f8df9b00 100%),
-      radial-gradient(ellipse 95% 15% at 103% 90%, #c8b0ec40 0%, #c8b0ec13 55%, #c8b0ec00 100%),
-      radial-gradient(ellipse 80% 8% at 0% 100%, #bcdcb63f 0%, #bcdcb611 50%, #bcdcb600 100%),
-      #f8f5fc;
+      radial-gradient(ellipse 100% 14% at -7% 3%, #ffdc7286 0%, #ffe7a630 50%, #ffe7a600 100%),
+      radial-gradient(ellipse 94% 15% at 107% 12%, #b5dc8b78 0%, #cce7b225 54%, #cce7b200 100%),
+      radial-gradient(ellipse 110% 15% at 0% 28%, #b5dc8d7b 0%, #cce7b425 52%, #cce7b400 100%),
+      radial-gradient(ellipse 101% 14% at 105% 39%, #ffd66b87 0%, #ffecae2b 58%, #ffecae00 100%),
+      radial-gradient(ellipse 110% 16% at -7% 51%, #ffe38b77 0%, #ffefbc28 52%, #ffefbc00 100%),
+      radial-gradient(ellipse 108% 16% at 106% 64%, #b2d88c84 0%, #cee8b428 53%, #cee8b400 100%),
+      radial-gradient(ellipse 100% 15% at 0% 77%, #ffda7488 0%, #ffedb82a 53%, #ffedb800 100%),
+      radial-gradient(ellipse 98% 16% at 105% 90%, #b8dc9575 0%, #d8efbf24 55%, #d8efbf00 100%),
+      radial-gradient(ellipse 90% 8% at 0% 100%, #ffe38c75 0%, #fff0bb24 50%, #fff0bb00 100%),
+      #fffdf4;
   }
 }
+/* The brand remains lavender; the illustration's ambient backdrop follows the page. */
+.hero-halo{background:radial-gradient(ellipse at 70% 24%,#fff3ba9a,transparent 57%),radial-gradient(ellipse at 27% 76%,#c7e6aab0,transparent 66%),#fffbee}
 
 /* On narrow screens, reserve a real separate row for the full standing mascot. */
 @media(max-width:780px){
