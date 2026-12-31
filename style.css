@@ -835,16 +835,24 @@ h1,h2,h3{text-wrap:balance}
 .motion-toggle[aria-pressed=true] .motion-play{display:block}
 .hero-swing.is-offscreen{animation-play-state:paused}
 .demo-visual{translate:0 var(--parallax-y,0px)}
-/* No content is hidden without JavaScript; only gentle emphasis for entering elements. */
+/* Noticeable, gentle individual text reveals. Content stays visible without JS. */
 .scroll-reveal{
-  opacity:.65;
-  transform:translateY(12px);
-  transition:opacity .62s ease,transform .7s cubic-bezier(.2,.7,.25,1);
+  opacity:.12;
+  transform:translateY(var(--reveal-distance,28px));
 }
-.scroll-reveal.is-visible,.scroll-reveal:focus-within{opacity:1;transform:none}
+.scroll-reveal.is-visible{
+  opacity:1;
+  transform:none;
+  animation:cmska-float-in .92s cubic-bezier(.19,.75,.26,1) var(--reveal-delay,0ms) both;
+}
+@keyframes cmska-float-in{
+  from{opacity:.12;transform:translateY(var(--reveal-distance,28px))}
+  to{opacity:1;transform:none}
+}
+.scroll-reveal:focus-within{opacity:1;transform:none;animation:none!important}
 .motion-paused .hero-swing{animation-play-state:paused;translate:none}
 .motion-paused .demo-visual{translate:none}
-.motion-paused .scroll-reveal{opacity:1;transform:none;transition:none}
+.motion-paused .scroll-reveal{opacity:1;transform:none;transition:none;animation:none!important}
 @media(max-width:880px){.hero-swing .hero-halo{top:-7px;bottom:clamp(46px,7.2vw,68px)}}
 @media(max-width:640px){
   .hero-swing{animation-name:hero-sway-mobile}
@@ -858,9 +866,13 @@ h1,h2,h3{text-wrap:balance}
 }
 @media(prefers-reduced-motion:reduce){
   .hero-swing,.demo-visual{animation:none!important;transform:none!important;translate:none!important}
-  .scroll-reveal{opacity:1;transform:none;transition:none!important}
+  .scroll-reveal{opacity:1;transform:none;transition:none!important;animation:none!important}
   .motion-toggle{display:none!important}
 }
 /* Reserve the full sweep arc so the moving artwork never meets the greeting. */
 .hero-art{gap:22px}
 @media(max-width:880px){.hero-art{gap:20px}}
+
+/* Keep revealed text and visuals clear of the final CTA and the illustration. */
+.final-card>div:first-child p.scroll-reveal{--reveal-distance:16px}
+.demo-visual.scroll-reveal,.admin-mock.scroll-reveal{--reveal-distance:12px}

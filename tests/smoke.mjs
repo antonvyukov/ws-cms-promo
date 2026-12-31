@@ -111,9 +111,14 @@ try {
   await evaluate("document.documentElement.style.scrollBehavior='auto';window.scrollTo({top:210,behavior:'instant'})");
   await sleep(200);
   assert.ok(await evaluate("parseFloat(document.querySelector('.hero-swing').style.getPropertyValue('--parallax-y'))>0"),"Parallax did not respond to scrolling");
-  await evaluate("document.querySelector('.feature-model').scrollIntoView({block:'center',behavior:'instant'})");
-  await sleep(300);
-  assert.ok(await evaluate("document.querySelector('.feature-model').classList.contains('is-visible') || !document.querySelector('.feature-model').classList.contains('scroll-reveal')"),"Scroll-reveal did not trigger");
+  const before=await evaluate("(()=>{const h=document.querySelector('.feature-heading h2');return{opacity:parseFloat(getComputedStyle(h).opacity),prepared:h.classList.contains('scroll-reveal'),visible:h.classList.contains('is-visible')}})()");
+  assert.ok(before.prepared && !before.visible && before.opacity<.3,"Off-screen heading not prepared for a visible reveal");
+  await evaluate("document.querySelector('.feature-heading h2').scrollIntoView({block:'center',behavior:'instant'})");
+  await sleep(200);
+  const during=await evaluate("(()=>{const h=document.querySelector('.feature-heading h2');return{opacity:parseFloat(getComputedStyle(h).opacity),animation:getComputedStyle(h).animationName,visible:h.classList.contains('is-visible')}})()");
+  assert.ok(during.visible && during.animation==='cmska-float-in' && during.opacity>.12 && during.opacity<.99,"Individual heading did not visibly animate: "+JSON.stringify(during));
+  await sleep(1000);
+  assert.ok(await evaluate("parseFloat(getComputedStyle(document.querySelector('.feature-heading h2')).opacity)>.99"),"Heading reveal did not finish");
   await evaluate("document.querySelector('.motion-toggle').click()");
   await sleep(70);
   assert.ok(await evaluate("document.documentElement.classList.contains('motion-paused') && document.querySelector('.motion-toggle').getAttribute('aria-pressed')==='true'"),"Motion pause control failed");

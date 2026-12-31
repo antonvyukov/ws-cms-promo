@@ -71,12 +71,25 @@ document.addEventListener("keydown", event => { if (event.key === "Escape") clos
   let userPaused = false;
   let frame = 0;
   let revealObserver;
-  const targets = [...document.querySelectorAll(".demo-shell, #how .section-title, .way, .feature-heading, .feature, .mcp-note, .faq-section .section-title, .faq-list, .final-card")];
+  // Animate individual typographic elements rather than the surrounding section.
+  const targets = [...document.querySelectorAll([
+    ".demo-copy .eyebrow", ".demo-copy h2", ".demo-copy > p", ".demo-options", ".demo-visual",
+    ".section-title .eyebrow", ".section-title h2", ".section-title p",
+    ".way-head", ".way h3", ".way > p", ".admin-mock", ".agent-flow > div",
+    ".feature-icon", ".feature h3", ".feature > p", ".structure-list > div",
+    ".mcp-copy .eyebrow", ".mcp-copy h2", ".mcp-copy p", ".mcp-copy .text-link",
+    ".mcp-clients h3", ".mcp-clients ul", ".mcp-clients p",
+    ".faq-list details", ".final-card > div:first-child h2", ".final-card > div:first-child p"
+  ].join(","))];
   const reveal = element => {
     element.classList.add("is-visible");
     revealObserver?.unobserve(element);
   };
-  const revealAll = () => targets.forEach(reveal);
+  const revealAll = () => targets.forEach(element=>{
+    revealObserver?.unobserve(element);
+    element.classList.remove("scroll-reveal");
+    element.classList.add("is-visible");
+  });
   const paused = () => userPaused || reduce.matches;
   function updateParallax() {
     frame = 0;
@@ -109,10 +122,17 @@ document.addEventListener("keydown", event => { if (event.key === "Escape") clos
   if (!reduce.matches && "IntersectionObserver" in window) {
     revealObserver = new IntersectionObserver(entries=>{
       for (const entry of entries) if (entry.isIntersecting) reveal(entry.target);
-    },{threshold:.06,rootMargin:"0px 0px -4% 0px"});
+    },{threshold:.10,rootMargin:"0px 0px -10% 0px"});
     for (const target of targets) {
-      if (target.getBoundingClientRect().top > window.innerHeight*.9) {
+      if (target.getBoundingClientRect().top > window.innerHeight*.78) {
         target.classList.add("scroll-reveal");
+        let delay = 0;
+        if (target.matches("h2,h3")) delay=65;
+        else if (target.matches("p,.demo-options,.admin-mock,.demo-visual,.text-link,.button")) delay=145;
+        else if (target.matches(".agent-flow > div,.structure-list > div,.faq-list details")) {
+          delay=Math.min(135,Array.from(target.parentElement.children).indexOf(target)*45);
+        }
+        target.style.setProperty("--reveal-delay",delay+"ms");
         revealObserver.observe(target);
       }
     }
