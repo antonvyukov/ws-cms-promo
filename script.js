@@ -67,6 +67,8 @@ document.addEventListener("keydown", event => { if (event.key === "Escape") clos
   const visual = document.querySelector(".demo-visual");
   const motionToggle = document.querySelector(".motion-toggle");
   const demoShell = document.querySelector(".demo-shell");
+  const howArt = document.querySelector(".how-art");
+  const howHeading = document.querySelector(".how-heading");
   if (!swing || !visual || !motionToggle || !demoShell) return;
   let userPaused = false;
   let frame = 0;
@@ -75,7 +77,7 @@ document.addEventListener("keydown", event => { if (event.key === "Escape") clos
   const targets = [...document.querySelectorAll([
     ".demo-copy .eyebrow", ".demo-copy h2", ".demo-copy > p", ".demo-options", ".demo-visual",
     ".section-title .eyebrow", ".section-title h2", ".section-title p",
-    ".way-head", ".way h3", ".way > p", ".admin-mock", ".agent-flow > div",
+    ".how-art", ".way-head", ".way h3", ".way > p", ".admin-mock", ".agent-flow > div",
     ".feature-icon", ".feature h3", ".feature > p", ".structure-list > div",
     ".mcp-copy .eyebrow", ".mcp-copy h2", ".mcp-copy p", ".mcp-copy .text-link",
     ".mcp-clients h3", ".mcp-clients ul", ".mcp-clients p",
@@ -96,6 +98,7 @@ document.addEventListener("keydown", event => { if (event.key === "Escape") clos
     if (paused()) {
       swing.style.removeProperty("--parallax-y");
       visual.style.removeProperty("--parallax-y");
+      howArt?.style.removeProperty("--parallax-y");
       return;
     }
     const narrow = window.innerWidth <= 640;
@@ -106,6 +109,12 @@ document.addEventListener("keydown", event => { if (event.key === "Escape") clos
     const limit = narrow ? 5 : 9;
     const depth = Math.max(-limit,Math.min(limit,(window.innerHeight*.52 - rect.top)*.028));
     visual.style.setProperty("--parallax-y",depth.toFixed(2)+"px");
+    if(howArt && howHeading){
+      const howRect=howHeading.getBoundingClientRect();
+      const howLimit=narrow?4:7;
+      const howDepth=Math.max(-howLimit,Math.min(howLimit,(window.innerHeight*.52-howRect.top)*.020));
+      howArt.style.setProperty("--parallax-y",howDepth.toFixed(2)+"px");
+    }
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(updateParallax); }
   function applyMotionPreference() {

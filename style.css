@@ -876,3 +876,38 @@ h1,h2,h3{text-wrap:balance}
 /* Keep revealed text and visuals clear of the final CTA and the illustration. */
 .final-card>div:first-child p.scroll-reveal{--reveal-distance:16px}
 .demo-visual.scroll-reveal,.admin-mock.scroll-reveal{--reveal-distance:12px}
+
+/* Third mascot, in the open area beside the two-workflows heading. */
+.how-heading{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:end;gap:18px 30px;margin-bottom:34px}
+.how-heading .section-title{margin-bottom:0;max-width:none}
+.how-heading .section-title p{max-width:590px}
+.how-art{margin:0;min-width:0;justify-self:end;width:min(100%,480px);translate:0 var(--parallax-y,0px)}
+.how-art img{display:block;width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 18px 14px #714c8525)}
+.how-art.scroll-reveal{--reveal-distance:18px}
+.motion-paused .how-art{translate:none}
+@media(max-width:1000px){.how-heading{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:20px}}
+@media(max-width:780px){
+  .how-heading{grid-template-columns:minmax(0,1fr);gap:21px;margin-bottom:27px}
+  .how-art{width:min(100%,430px);justify-self:center}
+}
+@media(max-width:640px){.how-heading{gap:17px;margin-bottom:24px}.how-art{width:min(100%,380px)}}
+@media(prefers-reduced-motion:reduce){.how-art{translate:none!important}}
+
+/* Above-the-fold type enters immediately, in a calm sequence. */
+.hero-copy .hero-kicker,.hero-copy h1,.hero-copy .hero-lead,.hero-copy .hero-actions,.hero-copy .hero-note{
+  animation:cmska-hero-intro .88s cubic-bezier(.19,.75,.26,1) var(--intro-delay,0ms) both;
+}
+.hero-copy .hero-kicker{--intro-delay:70ms}
+.hero-copy h1{--intro-delay:150ms}
+.hero-copy .hero-lead{--intro-delay:300ms}
+.hero-copy .hero-actions{--intro-delay:440ms}
+.hero-copy .hero-note{--intro-delay:550ms}
+.hero-speech{animation:cmska-greeting-intro .96s ease 250ms both}
+@keyframes cmska-hero-intro{from{opacity:.10;translate:0 16px}to{opacity:1;translate:0 0}}
+@keyframes cmska-greeting-intro{from{opacity:.12;translate:0 -9px}to{opacity:1;translate:0 0}}
+.motion-paused .hero-copy>*,
+.motion-paused .hero-speech,
+.hero-actions:focus-within{animation:none!important;opacity:1;translate:none}
+@media(prefers-reduced-motion:reduce){
+ .hero-copy>*,.hero-speech{animation:none!important;opacity:1;translate:none!important}
+}

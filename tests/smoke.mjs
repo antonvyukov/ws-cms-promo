@@ -57,6 +57,11 @@ try {
     await sleep(500);
     await evaluate("document.documentElement.style.scrollBehavior='auto';window.scrollTo({top:0,behavior:'instant'})");
     await sleep(100);
+    const thirdImage=await evaluate("(()=>{const img=document.querySelector('.how-art img');img.loading='eager';return img.decode().then(()=>({width:img.naturalWidth,src:img.getAttribute('src')}))})()");
+    assert.equal(thirdImage.src,"assets/mascot-laptop.webp");
+    assert.ok(thirdImage.width>0,"Third mascot must load");
+    const howBounds=await evaluate("(()=>{const a=document.querySelector('.how-art').getBoundingClientRect();const t=document.querySelector('.how-heading .section-title').getBoundingClientRect();return {titleRight:t.right,titleBottom:t.bottom,artLeft:a.left,artTop:a.top}})()");
+    assert.ok(howBounds.titleRight<=howBounds.artLeft+1 || howBounds.titleBottom<=howBounds.artTop+1,"Typing illustration overlaps the heading");
     const finalImage = await evaluate("(()=>{const img=document.querySelector('.final-art img');img.loading='eager';return img.decode().then(()=>({width:img.naturalWidth,src:img.getAttribute('src')}))})()");
     assert.equal(finalImage.src,"assets/mascot-final.webp");
     assert.ok(finalImage.width>0, "Final mascot must load");
@@ -108,6 +113,9 @@ try {
   await cdp("Page.navigate",{url:"file://"+root+"index.html"});
   for(let n=0;n<50;n++){if(await evaluate("document.readyState === 'complete' && !!document.querySelector('.motion-toggle')"))break;await sleep(100);}
   await evaluate("document.fonts.ready.then(()=>true)");
+  assert.ok(await evaluate("getComputedStyle(document.querySelector('.hero-copy h1')).animationName==='cmska-hero-intro' && parseFloat(getComputedStyle(document.querySelector('.hero-copy .hero-lead')).animationDelay)>parseFloat(getComputedStyle(document.querySelector('.hero-copy h1')).animationDelay)"), "Hero intro needs a staggered animation without scrolling");
+  await sleep(1450);
+  assert.ok(await evaluate("parseFloat(getComputedStyle(document.querySelector('.hero-copy .hero-note')).opacity)>.99"),"Hero intro did not finish");
   await evaluate("document.documentElement.style.scrollBehavior='auto';window.scrollTo({top:210,behavior:'instant'})");
   await sleep(200);
   assert.ok(await evaluate("parseFloat(document.querySelector('.hero-swing').style.getPropertyValue('--parallax-y'))>0"),"Parallax did not respond to scrolling");
@@ -119,6 +127,13 @@ try {
   assert.ok(during.visible && during.animation==='cmska-float-in' && during.opacity>.12 && during.opacity<.99,"Individual heading did not visibly animate: "+JSON.stringify(during));
   await sleep(1000);
   assert.ok(await evaluate("parseFloat(getComputedStyle(document.querySelector('.feature-heading h2')).opacity)>.99"),"Heading reveal did not finish");
+  await evaluate("document.querySelector('.how-heading').scrollIntoView({block:'start',behavior:'instant'})");
+  await sleep(1150);
+  assert.ok(await evaluate("parseFloat(getComputedStyle(document.querySelector('.how-art')).opacity)>.99"), "Typing mascot did not reveal");
+  if(process.env.SCREENSHOTS){
+    const {data}=await cdp("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});
+    await writeFile(join(tmpdir(),"cmska-how.png"),Buffer.from(data,"base64"));
+  }
   await evaluate("document.querySelector('.motion-toggle').click()");
   await sleep(70);
   assert.ok(await evaluate("document.documentElement.classList.contains('motion-paused') && document.querySelector('.motion-toggle').getAttribute('aria-pressed')==='true'"),"Motion pause control failed");
