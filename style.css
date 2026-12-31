@@ -779,3 +779,10 @@ body{
 @media(max-width:640px){
   .hero-halo{top:63px;left:5%;right:5%;bottom:clamp(58px,16.5vw,86px);filter:drop-shadow(0 8px 8px #718d4e38) drop-shadow(0 15px 13px #718d4e16)}
 }
+
+/* Russian typesetting: keep copy comfortable and headline slightly more compact. */
+.hero h1{font-size:clamp(40px,4.3vw,60px);line-height:1.15}
+h1,h2,h3{text-wrap:balance}
+.hero-lead,.section-title p,.demo-copy>p,.way p,.feature p,.agent-flow p,.mcp-copy p,.mcp-clients p,.faq-list details p,.final-card p{text-wrap:pretty;hyphens:manual}
+@media(max-width:880px){.hero h1{font-size:clamp(35px,4.6vw,45px)}}
+@media(max-width:640px){.hero h1{font-size:clamp(33px,7.85vw,43px);line-height:1.17}}
