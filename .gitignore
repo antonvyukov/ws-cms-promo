@@ -1,0 +1,10 @@
+# Locally retained, unused fonts and development artefacts.
+/assets/ubuntu-sans.ttf
+/assets/font-license.txt
+/.mascot-transfer/
+/.final-image-transfer/
+*.log
+.DS_Store
+.env
+.env.*
+node_modules/
